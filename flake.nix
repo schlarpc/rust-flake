@@ -30,13 +30,12 @@
         overlays = [ rust-overlay.overlays.default ];
       };
 
-      # Rust toolchain - uses stable from rust-toolchain.toml if present,
-      # otherwise defaults to latest stable
+      # Rust toolchain - pinned via rust-toolchain.toml (single source of truth).
+      # rust-overlay (locked in flake.lock) supplies the exact build, so this stays
+      # reproducible; rustup users outside Nix get the same version from the file.
       rustToolchainFor = system:
         let pkgs = pkgsFor system;
-        in pkgs.rust-bin.stable.latest.default.override {
-          extensions = [ "rust-src" "rust-analyzer" "llvm-tools-preview" ];
-        };
+        in pkgs.rust-bin.fromRustupToolchainFile ./rust-toolchain.toml;
 
       # Create crane lib for each system
       cranelibFor = system:

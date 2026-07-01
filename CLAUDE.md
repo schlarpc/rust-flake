@@ -51,6 +51,7 @@ Standard Cargo project with these conventions:
 | Package manifest | `Cargo.toml` |
 | Locked deps | `Cargo.lock` |
 | Nix flake | `flake.nix` |
+| Rust toolchain pin | `rust-toolchain.toml` |
 | Format config | `rustfmt.toml` |
 | Cargo config | `.cargo/config.toml` |
 
@@ -151,6 +152,17 @@ nix flake update
 # Update specific input
 nix flake lock --update-input rust-overlay
 ```
+
+### Rust Toolchain
+
+The Rust version is pinned in `rust-toolchain.toml` (single source of truth).
+Nix reads it via `rust-bin.fromRustupToolchainFile`, so the exact build stays
+reproducible through `rust-overlay` in `flake.lock`; bare `rustup` users get the
+same version. `nix flake update` does NOT change the Rust version — to upgrade,
+bump `channel` in `rust-toolchain.toml` and commit.
+
+Note: flakes only see git-tracked files, so a new/edited `rust-toolchain.toml`
+must be `git add`-ed before `nix build`/`nix develop` will pick it up.
 
 ## CI Checks
 
