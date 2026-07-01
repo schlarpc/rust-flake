@@ -2,6 +2,22 @@
 
 A Rust application built with Nix flakes, demonstrating best practices for reproducible Rust development.
 
+It is also a **cookiecutter base template**: the repository root is a live, CI-tested project,
+and the template is *generated from it* (see [Developing this template](#developing-this-template)),
+so it can never drift from a configuration that actually builds and passes checks.
+
+## Scaffolding a new project
+
+```shell
+$ cookiecutter https://github.com/schlarpc/rust-flake --checkout template
+# or, to allow future template updates:
+$ cruft create https://github.com/schlarpc/rust-flake --checkout template
+```
+
+You'll be prompted for `project_name` (the crate/binary name). The generated project builds
+immediately with `nix build` or `cargo build`, and can later pull template updates with
+`cruft update --checkout template`.
+
 ## Features
 
 - **Reproducible builds** via Nix flakes
@@ -212,6 +228,22 @@ Development dependencies (tests, dev tools) are isolated from the production bui
 - In Nix: `devShells` vs `packages` outputs
 
 The `nix build` output contains only the production binary with no dev tooling.
+
+## Developing this template
+
+The repository root is a normal, buildable Rust project. The cookiecutter template is *derived*
+from it rather than hand-maintained:
+
+- `.github/workflows/generate-template.sh` walks every file and rewrites the project
+  identifier `rust-flake` → `{{cookiecutter.project_name}}` in both paths and contents,
+  copying the result into `.template/{{cookiecutter.project_name}}/`.
+- Hand-authored files under `.template/{{cookiecutter.project_name}}/` (e.g. `README.md`,
+  `CLAUDE.md`, `.cruft.json`) *override* the mechanical transform.
+- After the `Test` workflow passes on `main`, `generate-template.yml` regenerates `.template/`
+  and publishes it to the `template` branch, which consumers reference via `--checkout template`.
+
+Because the template's source of truth is a project that CI builds and tests, the template
+cannot silently break or drift. See [CLAUDE.md](CLAUDE.md) for the full walkthrough.
 
 ## License
 
