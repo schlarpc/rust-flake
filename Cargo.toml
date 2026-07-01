@@ -36,7 +36,7 @@ cast_sign_loss = "warn"
 cast_possible_wrap = "warn"
 ptr_as_ptr = "warn"
 redundant_closure_for_method_calls = "warn"
-unwrap_used = "allow"  # Warn in production code, allow in examples/tests
+unwrap_used = "warn"  # Warn in production code; allow per-module in tests/examples
 
 [profile.dev]
 # Fast compile times for development

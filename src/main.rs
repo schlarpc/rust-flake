@@ -31,6 +31,9 @@ fn add(a: i32, b: i32) -> i32 {
 
 #[cfg(test)]
 mod tests {
+    // Tests may unwrap freely; the production `unwrap_used` lint doesn't apply here.
+    #![allow(clippy::unwrap_used)]
+
     use super::*;
 
     #[test]
