@@ -32,5 +32,8 @@ color = "auto"
 
 # Progress bar configuration
 [term.progress]
-when = "auto"
+# "never" instead of "auto": some runners (CI, agent harnesses) allocate a PTY,
+# so "auto" detects a terminal and floods logs with per-frame progress bars.
+# Override locally with CARGO_TERM_PROGRESS_WHEN=auto for an interactive bar.
+when = "never"
 width = 80
