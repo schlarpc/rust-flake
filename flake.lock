@@ -23,11 +23,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1778716662,
-        "narHash": "sha256-m1Yf0wZ8j1OHjTc2UwHwyQRSnNeSgLJOd7q5Y45hzi4=",
+        "lastModified": 1782949081,
+        "narHash": "sha256-vp6Y/Grm98ESt6ceOkWiHWyZRDV3J1RID4w+6NWK9yA=",
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "rev": "f7c1a2d347e4c52d5fb8d10cb4d94b5884e546fb",
+        "rev": "17c9d6cdfc60c64f4ee8d306f9bc0b4ccb51481e",
         "type": "github"
       },
       "original": {
@@ -45,11 +45,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1782615959,
-        "narHash": "sha256-/5mDMSvJ5isdjb2fT5oCgft/IfeBEUQc8QK151b/Sk0=",
+        "lastModified": 1783825401,
+        "narHash": "sha256-0/Aky4vssw2sFxAS1thEU04CtBfWUe3JjXDUFIPDMD0=",
         "owner": "nix-community",
         "repo": "nix-direnv",
-        "rev": "ee092bb95a06e231b254d5b7ae5e9afbf472cd8c",
+        "rev": "1b09e07427e03ec0197060df33030a64290132f0",
         "type": "github"
       },
       "original": {
