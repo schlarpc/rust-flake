@@ -72,6 +72,22 @@ cargo build --release
 nix build
 ```
 
+### Cross-compiling to Windows
+
+The flake supports cross-compiling to `x86_64-pc-windows-msvc` (native MSVC ABI, no mingw):
+
+```bash
+# Pure Nix build — MSVC CRT/SDK provided by a pinned xwin fixed-output derivation
+nix build .#windows
+./result/bin/rust-flake.exe
+
+# From the dev shell, via cargo-xwin (caches the CRT/SDK in ~/.cache/cargo-xwin)
+cargo xwin build --release --target x86_64-pc-windows-msvc
+```
+
+The target's std library is included via `targets` in `rust-toolchain.toml`, so this also
+works for plain rustup users. See CLAUDE.md for how the pinned SDK versions are bumped.
+
 ### Running
 
 ```bash
@@ -164,6 +180,9 @@ nix run
 
 # Build for a specific system
 nix build .#packages.x86_64-linux.default
+
+# Cross-compile for Windows (x86_64-pc-windows-msvc)
+nix build .#windows
 ```
 
 ### Run checks

@@ -16,6 +16,8 @@ This document provides technical guidance for AI agents working on this Rust + N
 | Coverage | `cargo llvm-cov nextest` |
 | Nix build | `nix build` |
 | Nix check all | `nix flake check` |
+| Windows cross-build (Nix) | `nix build .#windows` |
+| Windows cross-build (cargo) | `cargo xwin build --release --target x86_64-pc-windows-msvc` |
 
 ## Build System
 
@@ -31,6 +33,7 @@ The project uses Nix flakes with Crane for Rust builds.
 
 **Outputs:**
 - `packages.${system}.default` - Production binary
+- `packages.${system}.windows` - Windows binary cross-compiled for x86_64-pc-windows-msvc
 - `devShells.${system}.default` - Development environment
 - `checks.${system}.*` - CI checks (build, clippy, fmt, test, coverage)
 
@@ -152,6 +155,32 @@ nix flake update
 # Update specific input
 nix flake lock --update-input rust-overlay
 ```
+
+### Cross-compiling to Windows
+
+The flake supports cross-compiling to `x86_64-pc-windows-msvc` two ways:
+
+```bash
+# Pure Nix build (output: ./result/bin/rust-flake.exe)
+nix build .#windows
+
+# From the dev shell, via cargo-xwin (downloads CRT/SDK to ~/.cache/cargo-xwin on first use)
+cargo xwin build --release --target x86_64-pc-windows-msvc
+```
+
+How it works:
+- The target is declared in `rust-toolchain.toml` (`targets`), so both Nix and rustup
+  toolchains include the Windows std library.
+- The Nix build can't use cargo-xwin's downloader (no network in the sandbox), so the
+  MSVC CRT + Windows SDK come from a fixed-output derivation in `flake.nix` that runs
+  `xwin splat` with pinned `--crt-version`/`--sdk-version`. Linking uses `lld-link`;
+  `clang-cl`/`llvm-lib` are wired up for crates with C dependencies.
+- To bump the pinned CRT/SDK versions: check availability with
+  `nix run nixpkgs#xwin -- --accept-license --temp list`, update the versions in
+  `flake.nix`, set `outputHash = pkgs.lib.fakeHash`, build, and copy the real hash
+  from the mismatch error.
+- Windows binaries can't run on the build host, so tests are skipped (`doCheck = false`).
+  To run the .exe locally, use wine (not included in the dev shell).
 
 ### Rust Toolchain
 

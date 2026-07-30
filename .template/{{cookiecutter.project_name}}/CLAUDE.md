@@ -25,8 +25,16 @@ This is a Rust project using Nix flakes with a pinned toolchain. First load the 
 ### Nix
 
 - `nix build` — build the package
+- `nix build .#windows` — cross-compile for Windows (x86_64-pc-windows-msvc)
 - `nix flake check` — run all checks (build, clippy, fmt, test, coverage)
 - `nix flake update` — update flake inputs
+
+### Windows cross-compilation
+
+- `cargo xwin build --release --target x86_64-pc-windows-msvc` — cross-compile from the dev shell
+- The pure Nix build gets the MSVC CRT/SDK from a pinned `xwin` fixed-output derivation in
+  `flake.nix`; to bump the pinned versions, update them there, set `outputHash = pkgs.lib.fakeHash`,
+  build, and copy the real hash from the mismatch error.
 
 ## Architecture
 
