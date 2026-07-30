@@ -45,8 +45,15 @@ $ cargo fmt                  # format
 
 ```shell
 $ nix build          # build the package
+$ nix build .#windows # cross-compile for Windows (x86_64-pc-windows-msvc)
 $ nix flake check    # run all checks (build, clippy, fmt, test, coverage)
 $ nix flake update   # update flake inputs
+```
+
+Windows cross-compilation also works from the dev shell without Nix sandboxing:
+
+```shell
+$ cargo xwin build --release --target x86_64-pc-windows-msvc
 ```
 
 The Rust toolchain is pinned in `rust-toolchain.toml` (single source of truth); Nix reads it
