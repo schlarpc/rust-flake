@@ -15,6 +15,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.0
       - run: .github/workflows/generate-template.sh
+      # .template/.gitignore exists only to keep the generated tree untracked on
+      # main. It is published to the branch root, where the publish action's
+      # `git add` would honor it and drop the entire generated project.
+      - run: rm .template/.gitignore
       - uses: s0/git-publish-subdir-action@v2.6.0
         env:
           REPO: self
