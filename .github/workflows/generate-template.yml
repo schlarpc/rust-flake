@@ -13,7 +13,7 @@ jobs:
       contents: write
     if: github.event.workflow_run.conclusion == 'success'
     steps:
-      - uses: actions/checkout@v7.0.0
+      - uses: actions/checkout@v7.0.1
       - run: .github/workflows/generate-template.sh
       # .template/.gitignore exists only to keep the generated tree untracked on
       # main. It is published to the branch root, where the publish action's
